@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentacion - Modelizacion Web Fundacio Ave Maria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #D4A853;
+            --primary-dark: #B8923F;
+            --secondary: #2C5282;
+            --accent: #38A169;
+            --text: #1A202C;
+            --text-light: #4A5568;
+            --bg: #FFFFFF;
+            --bg-alt: #F7FAFC;
+            --bg-dark: #1A202C;
+        }
+        body { font-family: 'Open Sans', sans-serif; color: var(--text); line-height: 1.7; background: var(--bg-alt); }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--secondary); }
+
+        /* Header */
+        .doc-header {
+            background: linear-gradient(135deg, var(--secondary), #1a365d);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .doc-header h1 { font-size: 42px; margin-bottom: 15px; color: white; }
+        .doc-header p { font-size: 18px; opacity: 0.9; }
+        .doc-header .badge {
+            display: inline-block;
+            background: var(--primary);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Container */
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        /* Content */
+        .doc-content { padding: 60px 0; }
+        .doc-section {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        .doc-section h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary);
+        }
+        .doc-section h3 {
+            font-size: 20px;
+            margin: 30px 0 15px;
+            color: var(--primary-dark);
+        }
+        .doc-section h4 {
+            font-size: 16px;
+            margin: 20px 0 10px;
+        }
+        .doc-section p { margin-bottom: 15px; color: var(--text-light); }
+        .doc-section ul, .doc-section ol { margin: 15px 0 15px 25px; color: var(--text-light); }
+        .doc-section li { margin-bottom: 8px; }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--bg-alt);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .toc h3 { margin-bottom: 15px; font-size: 18px; }
+        .toc ul { list-style: none; margin: 0; }
+        .toc li { margin-bottom: 8px; }
+        .toc a {
+            color: var(--secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .toc a:hover { color: var(--primary); }
+        .toc a i { color: var(--primary); width: 20px; }
+
+        /* Info boxes */
+        .info-box {
+            background: linear-gradient(135deg, #EBF8FF, #BEE3F8);
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #FFFFF0, #FEFCBF);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+        }
+        .success-box {
+            background: linear-gradient(135deg, #F0FFF4, #C6F6D5);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+        }
+
+        /* Structure diagram */
+        .structure-diagram {
+            background: var(--bg-dark);
+            color: #68D391;
+            padding: 25px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        /* Cards grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .card {
+            background: var(--bg-alt);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #E2E8F0;
+        }
+        .card h4 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .card h4 i {
+            color: var(--primary);
+            font-size: 20px;
+        }
+        .card p { font-size: 14px; margin: 0; }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        th {
+            background: var(--secondary);
+            color: white;
+            font-weight: 600;
+        }
+        tr:hover { background: var(--bg-alt); }
+
+        /* Color palette */
+        .color-palette {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .color-item {
+            text-align: center;
+        }
+        .color-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .color-item span {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* Wireframe */
+        .wireframe {
+            border: 2px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            background: white;
+        }
+        .wireframe-header {
+            background: var(--secondary);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .wireframe-section {
+            border: 2px dashed #CBD5E0;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            text-align: center;
+            color: var(--text-light);
+        }
+        .wireframe-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .wireframe-card {
+            border: 2px dashed #CBD5E0;
+            padding: 30px 15px;
+            border-radius: 8px;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        /* Footer */
+        .doc-footer {
+            background: var(--bg-dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        .doc-footer p { opacity: 0.8; margin-bottom: 10px; }
+        .doc-footer a { color: var(--primary); }
+
+        /* Link to web */
+        .web-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin: 10px;
+        }
+        .web-link:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .web-link.secondary {
+            background: var(--secondary);
+        }
+        .web-link.secondary:hover {
+            background: #234E6F;
+        }
+
+        @media (max-width: 768px) {
+            .doc-header h1 { font-size: 28px; }
+            .doc-section { padding: 25px; }
+            .wireframe-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="doc-header">
+    <div class="container">
+        <span class="badge"><i class="fas fa-file-alt"></i> Documentacion Tecnica</span>
+        <h1>Modelizacion Web</h1>
+        <p>Fundacio Ave Maria de Sitges</p>
+        <div style="margin-top:30px;">
+            <a href="https://didacsj18.github.io/fundacio-avemaria-web/" class="web-link" target="_blank">
+                <i class="fas fa-external-link-alt"></i> Ver Maqueta Web
+            </a>
+        </div>
+    </div>
+</header>
+
+<main class="doc-content">
+    <div class="container">
+
+        <!-- Indice -->
+        <div class="doc-section">
+            <div class="toc">
+                <h3><i class="fas fa-list"></i> Indice de contenidos</h3>
+                <ul>
+                    <li><a href="#intro"><i class="fas fa-chevron-right"></i> 1. Introduccion y objetivos</a></li>
+                    <li><a href="#arquitectura"><i class="fas fa-chevron-right"></i> 2. Arquitectura de navegacion</a></li>
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> 3. Estructura de la Home Page</a></li>
+                    <li><a href="#paginas"><i class="fas fa-chevron-right"></i> 4. Paginas interiores</a></li>
+                    <li><a href="#colabora"><i class="fas fa-chevron-right"></i> 5. Sistema de colaboracion</a></li>
+                    <li><a href="#diseno"><i class="fas fa-chevron-right"></i> 6. Sistema de diseno</a></li>
+                    <li><a href="#tecnico"><i class="fas fa-chevron-right"></i> 7. Especificaciones tecnicas</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 1. Introduccion -->
+        <section id="intro" class="doc-section">
+            <h2><i class="fas fa-info-circle" style="color:var(--primary);margin-right:10px;"></i> 1. Introduccion y Objetivos</h2>
+
+            <p>Este documento describe la modelizacion y estructura de la nueva web para la <strong>Fundacio Ave Maria de Sitges</strong>, una entidad sin animo de lucro dedicada a la atencion integral y la inclusion social de personas con diversidad funcional.</p>
+
+            <div class="highlight-box">
+                <strong><i class="fas fa-bullseye"></i> Objetivo principal:</strong>
+                <p style="margin:10px 0 0;">Crear una web moderna, accesible y orientada a la conversion que comunique eficazmente la mision de la Fundacion y facilite la colaboracion de particulares y empresas.</p>
+            </div>
+
+            <h3>Objetivos especificos</h3>
+            <ul>
+                <li><strong>Comunicar claramente</strong> la mision, vision y valores de la Fundacion</li>
+                <li><strong>Presentar los servicios</strong> de forma atractiva y comprensible</li>
+                <li><strong>Facilitar la colaboracion</strong> (donativos, voluntariado, empresas)</li>
+                <li><strong>Generar confianza</strong> a traves de transparencia y datos de impacto</li>
+                <li><strong>Optimizar la conversion</strong> con CTAs estrategicos</li>
+                <li><strong>Garantizar accesibilidad</strong> para todos los usuarios</li>
+            </ul>
+
+            <h3>Publicos objetivo</h3>
+            <div class="cards-grid">
+                <div class="card">
+                    <h4><i class="fas fa-user"></i> Particulares</h4>
+                    <p>Personas interesadas en colaborar mediante donativos, voluntariado o celebraciones solidarias.</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-building"></i> Empresas</h4>
+                    <p>Organizaciones que buscan programas de RSC, inclusion laboral o mecenazgo.</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-users"></i> Familias</h4>
+                    <p>Familiares de personas con diversidad funcional que buscan servicios y apoyo.</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-graduation-cap"></i> Profesionales</h4>
+                    <p>Trabajadores del ambito social interesados en formacion o colaboracion.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Arquitectura -->
+        <section id="arquitectura" class="doc-section">
+            <h2><i class="fas fa-sitemap" style="color:var(--primary);margin-right:10px;"></i> 2. Arquitectura de Navegacion</h2>
+
+            <p>La estructura de navegacion se organiza en 6 secciones principales accesibles desde el menu superior:</p>
+
+            <div class="structure-diagram">
+<pre>
+MENU PRINCIPAL
+================================================================================
+
+[LOGO]  FUNDACIO | SERVEIS | COL·LABORA | NOTICIES | BOTIGA | CONTACTE  [DONATIU]
+
+         |            |           |
+         v            v           v
+    +----------+ +----------+ +------------+
+    | Qui som  | | Campus   | | Donatiu    |
+    | Missio   | | Llars    | | Voluntariat|
+    | Valors   | | Domicili.| | Mecenatge  |
+    | Qualitat | | Laboral  | | Empreses   |
+    | Premi    | | Formacio | | Celebrac.  |
+    | Art      | | Robotica | | Llegats    |
+    +----------+ +----------+ +------------+
+</pre>
+            </div>
+
+            <h3>Estructura jerarquica completa</h3>
+            <table>
+                <tr>
+                    <th>Seccion</th>
+                    <th>Subsecciones</th>
+                    <th>Funcion</th>
+                </tr>
+                <tr>
+                    <td><strong>Fundacio</strong></td>
+                    <td>Qui som, Missio i visio, Valors, Qualitat, Premi, Fons d'art</td>
+                    <td>Informacion institucional</td>
+                </tr>
+                <tr>
+                    <td><strong>Serveis</strong></td>
+                    <td>Campus, Llars, Domiciliaria, Laboral, Formacio, Robotica</td>
+                    <td>Catalogo de servicios</td>
+                </tr>
+                <tr>
+                    <td><strong>Col·labora</strong></td>
+                    <td>Donatiu, Voluntariat, Mecenatge, Empreses, Celebracions, Llegats</td>
+                    <td>Conversion y captacion</td>
+                </tr>
+                <tr>
+                    <td><strong>Noticies</strong></td>
+                    <td>Feed de noticias con filtros</td>
+                    <td>Actualidad y comunicacion</td>
+                </tr>
+                <tr>
+                    <td><strong>Botiga</strong></td>
+                    <td>Catalogo de productos solidarios</td>
+                    <td>E-commerce solidario</td>
+                </tr>
+                <tr>
+                    <td><strong>Contacte</strong></td>
+                    <td>Formulario y datos de contacto</td>
+                    <td>Comunicacion directa</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- 3. Home Page -->
+        <section id="home" class="doc-section">
+            <h2><i class="fas fa-home" style="color:var(--primary);margin-right:10px;"></i> 3. Estructura de la Home Page</h2>
+
+            <p>La pagina principal se estructura en 10 secciones estrategicamente ordenadas para guiar al usuario hacia la conversion:</p>
+
+            <div class="wireframe">
+                <div class="wireframe-header">
+                    <strong>HEADER STICKY</strong><br>
+                    <small>Logo + Menu + CTA Donatiu</small>
+                </div>
+
+                <div class="wireframe-section" style="background:linear-gradient(135deg,#2C5282,#1a365d);color:white;min-height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+                    <strong style="font-size:24px;">HERO SECTION</strong><br>
+                    <small>Imagen/Video + Titular + Tagline + CTAs</small>
+                </div>
+
+                <div class="wireframe-section" style="background:var(--secondary);color:white;">
+                    <strong>BARRA DE IMPACTO</strong><br>
+                    <small>1987 | +800 personas | +35 anos | 100% compromiso</small>
+                </div>
+
+                <div class="wireframe-section">
+                    <strong>SECCION "QUI SOM"</strong><br>
+                    <small>Texto + Imagen | Modelo de atencion centrada en la persona</small>
+                </div>
+
+                <div class="wireframe-section">
+                    <strong>VALORES</strong><br>
+                    <div class="wireframe-grid" style="margin-top:15px;">
+                        <div class="wireframe-card">Respecte</div>
+                        <div class="wireframe-card">Compromis</div>
+                        <div class="wireframe-card">Inclusio</div>
+                    </div>
+                </div>
+
+                <div class="wireframe-section">
+                    <strong>SERVEIS</strong><br>
+                    <div class="wireframe-grid" style="margin-top:15px;">
+                        <div class="wireframe-card">Campus</div>
+                        <div class="wireframe-card">Llars</div>
+                        <div class="wireframe-card">Domiciliaria</div>
+                        <div class="wireframe-card">Laboral</div>
+                        <div class="wireframe-card">Formacio</div>
+                        <div class="wireframe-card">Robotica</div>
+                    </div>
+                </div>
+
+                <div class="wireframe-section">
+                    <strong>PER QUE AVE MARIA?</strong><br>
+                    <small>Diferenciadores en grid 2 columnas</small>
+                </div>
+
+                <div class="wireframe-section" style="background:linear-gradient(135deg,#2C5282,#1a365d);color:white;">
+                    <strong>COL·LABORA</strong><br>
+                    <div class="wireframe-grid" style="margin-top:15px;">
+                        <div class="wireframe-card" style="border-color:rgba(255,255,255,0.3);color:white;">Donatiu</div>
+                        <div class="wireframe-card" style="border-color:rgba(255,255,255,0.3);color:white;">Voluntariat</div>
+                        <div class="wireframe-card" style="border-color:rgba(255,255,255,0.3);color:white;">Mecenatge</div>
+                    </div>
+                </div>
+
+                <div class="wireframe-section">
+                    <strong>NOTICIES</strong><br>
+                    <small>3 cards con ultimas noticias</small>
+                </div>
+
+                <div class="wireframe-section" style="background:var(--primary);color:white;">
+                    <strong>CTA FINAL</strong><br>
+                    <small>"Vols col·laborar?" + Botones Contacta / Donatiu</small>
+                </div>
+
+                <div class="wireframe-header" style="background:var(--bg-dark);">
+                    <strong>FOOTER</strong><br>
+                    <small>Links + Newsletter + RRSS + Legal</small>
+                </div>
+            </div>
+
+            <h3>Descripcion de secciones</h3>
+
+            <h4>1. Hero Section</h4>
+            <ul>
+                <li>Imagen o video de fondo a pantalla completa</li>
+                <li>Titular: "Fundacio Ave Maria"</li>
+                <li>Tagline: "Al servei de les persones amb diversitat funcional"</li>
+                <li>Texto descriptivo breve</li>
+                <li>CTAs: "Col·labora" (primario) + "Coneix-nos" (secundario)</li>
+            </ul>
+
+            <h4>2. Barra de Impacto</h4>
+            <div class="info-box">
+                <p><strong>Proposito:</strong> Generar confianza inmediata con datos de impacto verificables.</p>
+                <ul style="margin-top:10px;">
+                    <li><strong>1987</strong> - Any de fundacio</li>
+                    <li><strong>+800</strong> - Persones ateses</li>
+                    <li><strong>+35</strong> - Anys de trajectoria</li>
+                    <li><strong>100%</strong> - Compromis social</li>
+                </ul>
+            </div>
+
+            <h4>3-10. Resto de secciones</h4>
+            <p>Cada seccion sigue un patron de: Titulo + Subtitulo + Contenido en cards/grid + CTA opcional.</p>
+        </section>
+
+        <!-- 4. Paginas interiores -->
+        <section id="paginas" class="doc-section">
+            <h2><i class="fas fa-file" style="color:var(--primary);margin-right:10px;"></i> 4. Paginas Interiores</h2>
+
+            <p>Todas las paginas interiores siguen una estructura consistente:</p>
+
+            <div class="wireframe">
+                <div class="wireframe-section" style="background:linear-gradient(135deg,#2C5282,#1a365d);color:white;padding:40px;">
+                    <strong>PAGE HEADER</strong><br>
+                    <small>Titulo de pagina + Subtitulo descriptivo</small>
+                </div>
+                <div class="wireframe-section">
+                    <strong>CONTENIDO PRINCIPAL</strong><br>
+                    <small>Card con texto, listas, formularios segun tipo de pagina</small>
+                </div>
+                <div class="wireframe-section" style="background:var(--primary);color:white;">
+                    <strong>CTA CONTEXTUAL</strong><br>
+                    <small>Llamada a la accion relacionada con el contenido</small>
+                </div>
+            </div>
+
+            <h3>Tipos de paginas</h3>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <h4><i class="fas fa-info-circle"></i> Informativas</h4>
+                    <p>Qui som, Missio, Valors, Qualitat, Premi, Fons d'art</p>
+                    <p><em>Estructura: Texto + Imagenes + CTA</em></p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-concierge-bell"></i> Servicios</h4>
+                    <p>Campus, Llars, Domiciliaria, Laboral, Formacio, Robotica</p>
+                    <p><em>Estructura: Descripcion + Que oferim + Objectius + CTA</em></p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-hand-holding-heart"></i> Conversion</h4>
+                    <p>Donatiu, Voluntariat, Empreses, Mecenatge</p>
+                    <p><em>Estructura: Beneficios + Formulario + CTA</em></p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-shopping-cart"></i> E-commerce</h4>
+                    <p>Botiga solidaria</p>
+                    <p><em>Estructura: Grid productos + Modal compra</em></p>
+                </div>
+            </div>
+
+            <h3>Plantilla de servicio</h3>
+            <table>
+                <tr><th>Seccion</th><th>Contenido</th></tr>
+                <tr><td>Header</td><td>Nombre del servicio + Subtitulo</td></tr>
+                <tr><td>Descripcion</td><td>Parrafo introductorio explicando el servicio</td></tr>
+                <tr><td>Que oferim</td><td>Lista con iconos de caracteristicas</td></tr>
+                <tr><td>Model d'atencio</td><td>Enfoque centrado en la persona</td></tr>
+                <tr><td>Objectius</td><td>Lista de objetivos del servicio</td></tr>
+                <tr><td>CTA</td><td>Boton "Sol·licitar informacio"</td></tr>
+            </table>
+        </section>
+
+        <!-- 5. Sistema de colaboracion -->
+        <section id="colabora" class="doc-section">
+            <h2><i class="fas fa-hands-helping" style="color:var(--primary);margin-right:10px;"></i> 5. Sistema de Colaboracion</h2>
+
+            <p>La seccion de colaboracion es clave para la conversion. Se estructura en multiples vias adaptadas a diferentes perfiles:</p>
+
+            <h3>Vias de colaboracion</h3>
+            <table>
+                <tr>
+                    <th>Via</th>
+                    <th>Publico</th>
+                    <th>Descripcion</th>
+                    <th>CTA</th>
+                </tr>
+                <tr>
+                    <td><strong>Donatiu</strong></td>
+                    <td>Todos</td>
+                    <td>Aportacion economica puntual o periodica</td>
+                    <td>Formulario con importes predefinidos</td>
+                </tr>
+                <tr>
+                    <td><strong>Voluntariat</strong></td>
+                    <td>Todos</td>
+                    <td>Dedicar tiempo y experiencia</td>
+                    <td>Formulario de inscripcion</td>
+                </tr>
+                <tr>
+                    <td><strong>Mecenatge</strong></td>
+                    <td>Particulares/Empresas</td>
+                    <td>Apoyo continuado a proyectos</td>
+                    <td>Contacto personalizado</td>
+                </tr>
+                <tr>
+                    <td><strong>Empreses i RSC</strong></td>
+                    <td>Empresas</td>
+                    <td>Voluntariado corporativo, inclusion laboral</td>
+                    <td>Formulario empresas</td>
+                </tr>
+                <tr>
+                    <td><strong>Celebracions</strong></td>
+                    <td>Particulares</td>
+                    <td>Bodas, cumpleanos solidarios</td>
+                    <td>Informacion + Contacto</td>
+                </tr>
+                <tr>
+                    <td><strong>Llegats</strong></td>
+                    <td>Particulares</td>
+                    <td>Disposicion testamentaria</td>
+                    <td>Contacto confidencial</td>
+                </tr>
+            </table>
+
+            <h3>Formulario de donativo</h3>
+            <div class="info-box">
+                <p><strong>Elementos del formulario:</strong></p>
+                <ul style="margin-top:10px;">
+                    <li>Selector de importe: 10€, 25€, 50€, 100€, Otro</li>
+                    <li>Tipo: Puntual / Mensual</li>
+                    <li>Datos personales: Nombre, Email, Telefono</li>
+                    <li>DNI/NIF (para certificado fiscal)</li>
+                    <li>Checkbox newsletter</li>
+                    <li>Boton "DONAR ARA"</li>
+                </ul>
+            </div>
+
+            <h3>Incentivos fiscales</h3>
+            <div class="success-box">
+                <p><strong><i class="fas fa-file-invoice-dollar"></i> Deducciones fiscales:</strong></p>
+                <ul style="margin-top:10px;">
+                    <li>Primeros 250€: <strong>80%</strong> de deduccion</li>
+                    <li>Resto: <strong>40%</strong> (45% si recurrente 3+ anos)</li>
+                    <li>Empresas: <strong>40%</strong> (50% si recurrente)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 6. Sistema de diseno -->
+        <section id="diseno" class="doc-section">
+            <h2><i class="fas fa-palette" style="color:var(--primary);margin-right:10px;"></i> 6. Sistema de Diseno</h2>
+
+            <h3>Paleta de colores</h3>
+            <div class="color-palette">
+                <div class="color-item">
+                    <div class="color-box" style="background:#D4A853;"></div>
+                    <span><strong>Primario</strong><br>#D4A853</span>
+                </div>
+                <div class="color-item">
+                    <div class="color-box" style="background:#B8923F;"></div>
+                    <span><strong>Primario Dark</strong><br>#B8923F</span>
+                </div>
+                <div class="color-item">
+                    <div class="color-box" style="background:#2C5282;"></div>
+                    <span><strong>Secundario</strong><br>#2C5282</span>
+                </div>
+                <div class="color-item">
+                    <div class="color-box" style="background:#38A169;"></div>
+                    <span><strong>Acento</strong><br>#38A169</span>
+                </div>
+                <div class="color-item">
+                    <div class="color-box" style="background:#1A202C;"></div>
+                    <span><strong>Texto</strong><br>#1A202C</span>
+                </div>
+                <div class="color-item">
+                    <div class="color-box" style="background:#F7FAFC;border:1px solid #E2E8F0;"></div>
+                    <span><strong>Fondo Alt</strong><br>#F7FAFC</span>
+                </div>
+            </div>
+
+            <h3>Tipografia</h3>
+            <table>
+                <tr>
+                    <th>Uso</th>
+                    <th>Fuente</th>
+                    <th>Peso</th>
+                    <th>Tamano Desktop</th>
+                </tr>
+                <tr>
+                    <td>Titulos H1</td>
+                    <td>Montserrat</td>
+                    <td>700 (Bold)</td>
+                    <td>42-52px</td>
+                </tr>
+                <tr>
+                    <td>Titulos H2</td>
+                    <td>Montserrat</td>
+                    <td>700 (Bold)</td>
+                    <td>28-36px</td>
+                </tr>
+                <tr>
+                    <td>Titulos H3</td>
+                    <td>Montserrat</td>
+                    <td>600 (SemiBold)</td>
+                    <td>20-24px</td>
+                </tr>
+                <tr>
+                    <td>Cuerpo</td>
+                    <td>Open Sans</td>
+                    <td>400 (Regular)</td>
+                    <td>16px</td>
+                </tr>
+                <tr>
+                    <td>Botones</td>
+                    <td>Open Sans</td>
+                    <td>600 (SemiBold)</td>
+                    <td>14px uppercase</td>
+                </tr>
+            </table>
+
+            <h3>Componentes UI</h3>
+            <div class="cards-grid">
+                <div class="card">
+                    <h4><i class="fas fa-mouse-pointer"></i> Botones</h4>
+                    <p>Border-radius: 30px (pill shape)<br>Padding: 12px 28px<br>Transicion: 0.3s ease</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-square"></i> Cards</h4>
+                    <p>Border-radius: 15px<br>Shadow: 0 5px 20px rgba(0,0,0,0.08)<br>Hover: translateY(-10px)</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-keyboard"></i> Inputs</h4>
+                    <p>Border-radius: 8px<br>Border: 2px solid #E2E8F0<br>Focus: border primary</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-window-maximize"></i> Modales</h4>
+                    <p>Border-radius: 15px<br>Overlay: rgba(0,0,0,0.7)<br>Animacion: fade + scale</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Especificaciones tecnicas -->
+        <section id="tecnico" class="doc-section">
+            <h2><i class="fas fa-code" style="color:var(--primary);margin-right:10px;"></i> 7. Especificaciones Tecnicas</h2>
+
+            <h3>Responsive Breakpoints</h3>
+            <table>
+                <tr>
+                    <th>Dispositivo</th>
+                    <th>Breakpoint</th>
+                    <th>Adaptaciones</th>
+                </tr>
+                <tr>
+                    <td>Desktop</td>
+                    <td>> 1024px</td>
+                    <td>Layout completo, grid 3 columnas</td>
+                </tr>
+                <tr>
+                    <td>Tablet</td>
+                    <td>768px - 1024px</td>
+                    <td>Grid 2 columnas, menu compacto</td>
+                </tr>
+                <tr>
+                    <td>Mobile</td>
+                    <td>< 768px</td>
+                    <td>1 columna, menu hamburguesa, tipografia reducida</td>
+                </tr>
+            </table>
+
+            <h3>Accesibilidad (WCAG 2.1 AA)</h3>
+            <ul>
+                <li>Contraste minimo 4.5:1 para texto</li>
+                <li>Textos escalables hasta 200%</li>
+                <li>Navegacion completa por teclado</li>
+                <li>Alt text en todas las imagenes</li>
+                <li>Estructura semantica de headings</li>
+                <li>Focus visible en elementos interactivos</li>
+            </ul>
+
+            <h3>SEO</h3>
+            <ul>
+                <li>Metadatos personalizados por pagina (title, description)</li>
+                <li>URLs amigables y descriptivas</li>
+                <li>Estructura de headings H1-H6 correcta</li>
+                <li>Schema markup para organizacion sin animo de lucro</li>
+                <li>Sitemap XML</li>
+            </ul>
+
+            <h3>Integraciones requeridas</h3>
+            <div class="cards-grid">
+                <div class="card">
+                    <h4><i class="fas fa-chart-line"></i> Analytics</h4>
+                    <p>Google Analytics 4<br>Google Tag Manager</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-credit-card"></i> Pagos</h4>
+                    <p>Pasarela de pago segura<br>Bizum, Tarjeta, Transferencia</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-envelope"></i> Email</h4>
+                    <p>Mailchimp o similar<br>Formularios y newsletter</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fas fa-map"></i> Mapas</h4>
+                    <p>Google Maps embed<br>Ubicacion del campus</p>
+                </div>
+            </div>
+
+            <h3>Idiomas</h3>
+            <div class="info-box">
+                <p><strong>Selector de idioma en header:</strong></p>
+                <ul style="margin-top:10px;">
+                    <li><strong>Catalan</strong> - Idioma por defecto</li>
+                    <li><strong>Castellano</strong> - Version traducida</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Enlaces -->
+        <div class="doc-section" style="text-align:center;">
+            <h2>Enlaces</h2>
+            <p style="margin-bottom:30px;">Accede a la maqueta funcional y al repositorio del proyecto:</p>
+            <a href="https://didacsj18.github.io/fundacio-avemaria-web/" class="web-link" target="_blank">
+                <i class="fas fa-globe"></i> Ver Maqueta Web
+            </a>
+            <a href="https://github.com/didacsj18/fundacio-avemaria-web" class="web-link secondary" target="_blank">
+                <i class="fab fa-github"></i> Repositorio GitHub
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<footer class="doc-footer">
+    <div class="container">
+        <p><strong>Documentacion de Modelizacion Web</strong></p>
+        <p>Fundacio Ave Maria de Sitges</p>
+        <p style="margin-top:20px;">Enero 2026</p>
+    </div>
+</footer>
+
+</body>
+</html>
